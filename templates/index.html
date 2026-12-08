@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meme Generator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>MEME GENERATOR</h1>
+            <p>Kreiraj svoj vlastiti meme i nasmij sve oko sebe!</p>
+        </header>
+
+        <main>
+
+            <section class="generator">
+
+                <h2>Kreiraj svoj meme</h2>
+
+                {% if greska %}
+                    <div class="error">
+                        {{ greska }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" enctype="multipart/form-data">
+
+                    <div class="form-group">
+                        <label for="slika">Odaberi sliku</label>
+                        <input
+                            type="file"
+                            id="slika"
+                            name="slika"
+                            accept="image/png,image/jpeg,image/webp"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gornji_tekst">Gornji tekst</label>
+                        <input
+                            type="text"
+                            id="gornji_tekst"
+                            name="gornji_tekst"
+                            placeholder="Unesi gornji tekst..."
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donji_tekst">Donji tekst</label>
+                        <input
+                            type="text"
+                            id="donji_tekst"
+                            name="donji_tekst"
+                            placeholder="Unesi donji tekst..."
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <button type="submit">GENERATE MEME</button>
+
+                </form>
+
+            </section>
+
+            {% if meme_putanja %}
+                <section class="result">
+
+                    <h2>Tvoj generisani meme</h2>
+
+                    <img
+                        src="{{ url_for('static', filename='memes/' + meme_putanja) }}"
+                        alt="Generisani meme"
+                    >
+
+                    <a
+                        href="{{ url_for('static', filename='memes/' + meme_putanja) }}"
+                        download
+                        class="download-button"
+                    >
+                        PREUZMI MEME
+                    </a>
+
+                </section>
+            {% endif %}
+
+        </main>
+
+        <footer>
+            <p>Meme Generator | Powered by Python, Flask, Pillow and Docker</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
